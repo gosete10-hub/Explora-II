@@ -115,7 +115,15 @@ h2{color:var(--r);margin:22px 0 10px}
 <p class="credits"><b>Créditos.</b> Mapa: © colaboradores de OpenStreetMap (ODbL), trazado a pie calculado con el servicio OSRM de FOSSGIS. Fotos de Wikimedia Commons bajo licencias libres: <a href="https://commons.wikimedia.org/wiki/File:Porte_de_la_muraille_Port_de_TangerVille.jpg" target="_blank" rel="noopener">Porte de la muraille Port de TangerVille.jpg</a> (Jobt1962, CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Place_Bab_El_Marsa_Tangier_Marokko.jpg" target="_blank" rel="noopener">Place Bab El Marsa Tangier Marokko.jpg</a> (Herbert wie, CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Grand_Mosque_of_Tangier_street_view_(cropped).jpg" target="_blank" rel="noopener">Grand Mosque of Tangier street view (cropped).jpg</a> (Robert Prazeres, CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Morocco_Tangier_Petit_Socco.jpg" target="_blank" rel="noopener">Morocco Tangier Petit Socco.jpg</a> (Boubloub, CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Museo_del_Antiguo_Legado_Estadounidense,_T%C3%A1nger,_Marruecos,_2015-12-11,_DD_41.JPG" target="_blank" rel="noopener">Museo del Antiguo Legado Estadounidense, Tánger, Marruecos, 2015-12-11, DD 41.JPG</a> (Diego Delso, CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Grand_Socco_Tangier.jpg" target="_blank" rel="noopener">Grand Socco Tangier.jpg</a> (Chris Yunker, CC BY-SA 2.0) · <a href="https://commons.wikimedia.org/wiki/File:Morocco_Tangier_Mendoubia.jpg" target="_blank" rel="noopener">Morocco Tangier Mendoubia.jpg</a> (Boubloub, CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Church_of_St_Andrew,_Tangier.jpg" target="_blank" rel="noopener">Church of St Andrew, Tangier.jpg</a> (KJP1, CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Bab_lassa_la_Kasbah.jpg" target="_blank" rel="noopener">Bab lassa la Kasbah.jpg</a> (رشيدة رقي, CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Kasbah,_T%C3%A1nger,_Marruecos,_2015-12-11,_DD_26.JPG" target="_blank" rel="noopener">Kasbah, Tánger, Marruecos, 2015-12-11, DD 26.JPG</a> (Diego Delso, CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Kasbah_Bab_bhar_-_Tanger.jpg" target="_blank" rel="noopener">Kasbah Bab bhar - Tanger.jpg</a> (Amal BENTOUMI, CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Caf%C3%A9_Hafa,_Tangier_(48169).jpg" target="_blank" rel="noopener">Café Hafa, Tangier (48169).jpg</a> (Ideophagous, CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:So-called_phoenician_tombs,_Tangier.jpg" target="_blank" rel="noopener">So-called phoenician tombs, Tangier.jpg</a> (Ideophagous, CC BY-SA 4.0).</p>
 </div><div id="player"><span>🔊 <span id="ptxt"></span></span><button id="ppause">Pausa</button><button id="pstop">Parar</button></div>
 <script>
-const S=window.speechSynthesis;let cur=null,voice=null;
+const S=window.speechSynthesis;
+function norm(t){return t
+ .replace(/(\d)\s*min\b/g,'$1 minutos').replace(/\bmin\b/g,'minutos')
+ .replace(/(\d),(\d)\s*km\b/g,'$1 coma $2 kilómetros').replace(/(\d)\s*km\b/g,'$1 kilómetros')
+ .replace(/(\d)\s*mm\b/g,'$1 milímetros').replace(/°\s*C\b/g,' grados').replace(/≈\s*/g,'unos ')
+ .replace(/\ba\.\s*C\./g,'antes de Cristo').replace(/\bEE\.\s*UU\./g,'Estados Unidos')
+ .replace(/(\d{1,2}):00\b/g,'$1 en punto').replace(/(\d{1,2})-(\d{1,2})/g,'$1 a $2')
+ .replace(/[«»↗›→]/g,'')}
+let cur=null,voice=null;
 const FEM=/helena|laura|elvira|m[oó]nica|marisol|paulina|sabina|dalia|elena|lucia|luc[ií]a|carmen|isabel|esperanza|paloma|ximena|camila|abril|irene|triana|vera|estrella|elsa|female|mujer|google espa/i;
 const MAL=/pablo|jorge|[aá]lvaro|diego|juan|ra[uú]l|carlos|enrique|antonio|male|hombre|teo|gonzalo|alonso|dario|jos[eé]/i;
 const SEL=document.getElementById('vsel');
@@ -133,10 +141,10 @@ document.getElementById('ppause').onclick=e=>{if(!S)return;if(S.paused){S.resume
 document.querySelectorAll('.say').forEach(b=>b.addEventListener('click',()=>{
  if(!S){alert('Este navegador no puede leer en voz alta.');return}
  if(cur===b){stop();return} stop();
- const u=new SpeechSynthesisUtterance(b.dataset.text);u.lang='es-ES';if(voice)u.voice=voice;u.rate=0.95;
+ const u=new SpeechSynthesisUtterance(norm(b.dataset.text));u.lang='es-ES';if(voice)u.voice=voice;u.rate=0.95;
  u.onend=()=>{if(cur===b)stop()};
  cur=b;b.classList.add('on');b.textContent='■ Parar';PT.textContent=b.closest('.card,.box').querySelector('h3').textContent;document.getElementById('ppause').textContent='Pausa';P.style.display='flex';S.speak(u);
 }));
 
-document.getElementById('all').onclick=()=>{if(!S)return;stop();const parts=[...document.querySelectorAll('.card .say')];let i=0;const nx=()=>{if(i>=parts.length){stop();return}const b=parts[i++];b.scrollIntoView({block:'start'});const u=new SpeechSynthesisUtterance(b.dataset.text);u.lang='es-ES';if(voice)u.voice=voice;u.rate=0.95;u.onend=()=>{if(P.style.display!=='none')nx()};PT.textContent=b.closest('.card').querySelector('h3').textContent;P.style.display='flex';S.speak(u)};nx()};
+document.getElementById('all').onclick=()=>{if(!S)return;stop();const parts=[...document.querySelectorAll('.card .say')];let i=0;const nx=()=>{if(i>=parts.length){stop();return}const b=parts[i++];b.scrollIntoView({block:'start'});const u=new SpeechSynthesisUtterance(norm(b.dataset.text));u.lang='es-ES';if(voice)u.voice=voice;u.rate=0.95;u.onend=()=>{if(P.style.display!=='none')nx()};PT.textContent=b.closest('.card').querySelector('h3').textContent;P.style.display='flex';S.speak(u)};nx()};
 </script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('../sw.js',{scope:'../'})}</script></body></html>
