@@ -1,6 +1,6 @@
 // Versión y lista de archivos generadas automáticamente: regenerar al publicar cambios
 // Páginas (HTML): primero la red (máx. 4 s) y, sin conexión, la copia guardada. Resto: caché primero.
-const C='crucero-5c9d303a';
+const C='crucero-9fd9e972';
 const FILES=["./", "agadir/", "agadir/index.html", "apple-touch-icon.png", "arrecife/", "arrecife/index.html", "explora-ii.jpg", "icon-192.png", "icon-512.png", "index.html", "manifest.webmanifest", "tanger/", "tanger/index.html"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
