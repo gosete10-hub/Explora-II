@@ -1,7 +1,7 @@
 // Versión y lista de archivos generadas automáticamente: regenerar al publicar cambios
 // Páginas (HTML): primero la red (máx. 4 s) y, sin conexión, la copia guardada. Resto: caché primero.
-const C='crucero-6c0fe92c';
-const FILES=["./", "agadir/", "agadir/index.html", "apple-touch-icon.png", "arrecife/", "arrecife/index.html", "explora-ii.jpg", "gomera/", "gomera/index.html", "icon-192.png", "icon-512.png", "index.html", "manifest.webmanifest", "tanger/", "tanger/index.html"];
+const C='crucero-0d9f40db';
+const FILES=["./", "agadir/", "agadir/index.html", "apple-touch-icon.png", "arrecife/", "arrecife/index.html", "explora-ii.jpg", "funchal-1/", "funchal-1/index.html", "funchal-2/", "funchal-2/index.html", "gomera/", "gomera/index.html", "icon-192.png", "icon-512.png", "index.html", "manifest.webmanifest", "tanger/", "tanger/index.html"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 function isPage(r){const u=new URL(r.url);return r.mode==='navigate'||u.pathname.endsWith('/')||u.pathname.endsWith('.html')}
