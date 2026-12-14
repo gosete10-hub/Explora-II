@@ -94,7 +94,7 @@ const S=window.speechSynthesis;let cur=null,voice=null;
 const FEM=/helena|laura|elvira|m[oó]nica|marisol|paulina|sabina|dalia|elena|lucia|luc[ií]a|carmen|isabel|esperanza|paloma|ximena|camila|abril|irene|triana|vera|estrella|elsa|female|mujer|google espa/i;
 const MAL=/pablo|jorge|[aá]lvaro|diego|juan|ra[uú]l|carlos|enrique|antonio|male|hombre|teo|gonzalo|alonso|dario|jos[eé]/i;
 const SEL=document.getElementById('vsel');
-function score(x){let s=0;if(/^es-ES/i.test(x.lang))s+=4;else if(/^es/i.test(x.lang))s+=2;if(FEM.test(x.name))s+=5;if(MAL.test(x.name)&&!/female/i.test(x.name))s-=6;if(/natural|neural|online/i.test(x.name))s+=1;return s}
+function score(x){let s=0;if(/^\s*(google |microsoft )?espa[nñ]ol\s*$/i.test(x.name)&&/^es-ES/i.test(x.lang))s+=20;if(/^es-ES/i.test(x.lang))s+=4;else if(/^es/i.test(x.lang))s+=2;if(FEM.test(x.name))s+=5;if(MAL.test(x.name)&&!/female/i.test(x.name))s-=6;if(/natural|neural|online/i.test(x.name))s+=1;return s}
 function pick(){const v=(S?S.getVoices():[]).filter(x=>/^es/i.test(x.lang)).sort((a,b)=>score(b)-score(a));
  const saved=localStorage.getItem('ag_voice');SEL.innerHTML='';
  v.forEach(x=>{const o=document.createElement('option');o.value=x.name;o.textContent=x.name.replace(/Microsoft |Google /,'')+' ('+x.lang+')';SEL.appendChild(o)});
