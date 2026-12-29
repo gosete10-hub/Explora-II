@@ -135,10 +135,10 @@ function pick(){const v=(S?S.getVoices():[]).filter(x=>/^es/i.test(x.lang)).sort
 SEL.onchange=()=>{voice=S.getVoices().find(x=>x.name===SEL.value)||voice;try{localStorage.setItem('tg_voice',SEL.value)}catch(e){}};
 if(S){pick();S.onvoiceschanged=pick}
 const P=document.getElementById('player'),PT=document.getElementById('ptxt');
-let SG=0;const GAP=500;
+let SG=0;const pausa=p=>/[,:][)»”"']*$/.test(p)?250:500;
 function trozos(T){return T.replace(/\s*¶\s*/g,' ').replace(/(^|[\s(])(a\.\s+(?=C\.)|d\.\s+(?=C\.)|EE\.\s+(?=UU)|Fred\.\s+(?=Olsen))/g,(m,p,q)=>p+q.trim()+'\u00a0').replace(/\s+(?=[.,;:](?:\s|$))/g,'')
  .replace(/([.,:;!?…]+[)»”"']*)(?: +(?![a-záéíóúñ])|(?=[A-ZÁÉÍÓÚÑ¿¡«]))|([,:;!?…]+[)»”"']*) +/g,'$1$2¶').split('¶').map(x=>x.trim()).filter(x=>/[^\s.,:;!?…()«»”"']/.test(x))}
-function say(T,done){const g=++SG;const parts=trozos(T);let i=0;const go=()=>{if(g!==SG)return;if(i>=parts.length){done();return}const u=say.u=new SpeechSynthesisUtterance(parts[i++]);u.lang='es-ES';if(voice)u.voice=voice;u.rate=0.95;u.onend=()=>{if(g===SG)setTimeout(go,GAP)};S.speak(u)};go()}
+function say(T,done){const g=++SG;const parts=trozos(T);let i=0;const go=()=>{if(g!==SG)return;if(i>=parts.length){done();return}const u=say.u=new SpeechSynthesisUtterance(parts[i++]);u.lang='es-ES';if(voice)u.voice=voice;u.rate=0.95;u.onend=()=>{if(g===SG)setTimeout(go,pausa(u.text))};S.speak(u)};go()}
 function stop(){SG++;if(S)S.cancel();document.querySelectorAll('.say.on').forEach(b=>{b.classList.remove('on');b.textContent='▶ Escuchar'});P.style.display='none';cur=null}
 document.getElementById('pstop').onclick=stop;
 document.getElementById('ppause').onclick=e=>{if(!S)return;if(S.paused){S.resume();e.target.textContent='Pausa'}else{S.pause();e.target.textContent='Seguir'}};
