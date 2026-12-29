@@ -41,7 +41,7 @@ h2{color:var(--r);margin:22px 0 10px}
 @media print{.home,.hot,.actions+.small,.vs{display:none}.wrap{max-width:none;padding:0}.card{grid-template-columns:230px 1fr;font-size:.86rem}.ph img{min-height:0;aspect-ratio:4/3;height:auto}h2{break-after:avoid}.box,.wx,.opt div,table{break-inside:avoid}.mapbox img{max-height:155mm;width:auto;margin:0 auto}@page{size:A4;margin:12mm}}
 
 .maps{display:grid;grid-template-columns:1.66fr 1fr;gap:10px;align-items:start}.maps figure{margin:0}.maps figcaption{font-size:.82rem;color:#666;margin-top:4px}@media(max-width:700px){.maps{grid-template-columns:1fr}}
-.act{margin:4px 0 10px;padding-left:22px}.act li{padding:3px 0}.act a{color:var(--r)}
+.box{scroll-margin-top:10px}.act{margin:4px 0 10px;padding-left:22px}.act li{padding:3px 0}.act a{color:var(--r)}
 @media print{.maps .mapbox img{max-height:none;width:100%}.maps{break-inside:avoid}}
 </style></head><body><div class="wrap"><a class="home" href="../">← Todas las escalas</a>
 <header><h1>Marrakech <span>en dos días</span></h1><div class="meta"><b>Domingo 14 y lunes 15 de febrero de 2027</b><br>Explora II · escala en Casablanca · excursión organizada con una noche en Marrakech</div></header>
@@ -52,8 +52,7 @@ h2{color:var(--r);margin:22px 0 10px}
 <div class="actions"><button class="btn" id="all">▶ Escuchar el recorrido entero</button><label class="vs">Voz: <select id="vsel"></select></label></div>
 <p class="small">Las fotos, los mapas, los textos y la lectura en voz alta funcionan sin internet. Solo los enlaces de Google Maps y las fuentes necesitan conexión.</p>
 <ul class="leg"><li><a href="#p-T"><span class="k t">T</span>Muelle de Casablanca</a></li><li><a href="#p-1"><span class="k">1</span>Koutoubia</a></li><li><a href="#p-2"><span class="k">2</span>Medina y zocos</a></li><li><a href="#p-3"><span class="k">3</span>Jemaa el-Fna</a></li><li><a href="#p-4"><span class="k" style="background:#1f5fbf">4</span>Palacio de la Bahía</a></li><li><a href="#p-5"><span class="k" style="background:#1f5fbf">5</span>Medersa Ben Youssef</a></li><li><a href="#p-L"><span class="k" style="background:#1f5fbf">L</span>Tiempo libre y almuerzo</a></li><li><a href="#p-6"><span class="k" style="background:#1f5fbf">6</span>Mezquita Hassan II</a></li></ul>
-<div class="box"><h3>Lista de actividades</h3>
-<p><b>Día 1 · domingo 14 de febrero</b></p><ol class="act">
+<div class="box" id="dia1"><h3>Actividades del día 1 · domingo 14 de febrero</h3><ol class="act">
 <li>Salida del muelle de Casablanca en vehículo (el barco llega a las 7:00).</li>
 <li>Viaje a Marrakech: unos 240 km, entre 2 h 30 min y 3 h.</li>
 <li><a href="#p-1">Mezquita Koutoubia</a>: jardines y minarete.</li>
@@ -62,7 +61,8 @@ h2{color:var(--r);margin:22px 0 10px}
 <li>Paseo a pie por la <a href="#p-2">Medina y los zocos</a>.</li>
 <li><a href="#p-3">Plaza Jemaa el-Fna</a>.</li>
 <li>Cena en un restaurante local y noche en Marrakech.</li></ol>
-<p><b>Día 2 · lunes 15 de febrero</b></p><ol class="act">
+</div>
+<div class="box" id="dia2"><h3>Actividades del día 2 · lunes 15 de febrero</h3><ol class="act">
 <li>Desayuno.</li>
 <li><a href="#p-4">Palacio de la Bahía</a>.</li>
 <li><a href="#p-5">Medersa Ben Youssef</a>.</li>
@@ -70,8 +70,8 @@ h2{color:var(--r);margin:22px 0 10px}
 <li>Almuerzo.</li>
 <li>Viaje de vuelta a Casablanca.</li>
 <li><a href="#p-6">Mezquita Hassan II</a>: parada para fotos.</li>
-<li>Vuelta al barco, que zarpa a las 16:00.</li></ol>
-<p class="small">Según el <a href="https://explorajourneys.com/us/en/destinations-globe/mediterranean/city-guides/coquettish-casablanca">programa oficial de Explora</a>, que incluye transporte, guía en inglés y estas comidas. Explora no publica las horas y puede cambiar el orden. La hora de Marruecos es una menos que la de Barcelona todo el año.</p></div>
+<li>Vuelta al barco, que zarpa a las 16:00.</li></ol></div>
+<p class="small">Las dos listas siguen el <a href="https://explorajourneys.com/us/en/destinations-globe/mediterranean/city-guides/coquettish-casablanca">programa oficial de Explora</a>, que incluye transporte, guía en inglés y estas comidas. Explora no publica las horas y puede cambiar el orden. La hora de Marruecos es una menos que la de Barcelona todo el año.</p>
 <div class="box"><h3>Lo que hay que preguntar a Explora</h3><ul>
 <li><b>Hora de regreso del lunes.</b> El barco zarpa a las 16:00 y la vuelta dura entre 2 h 30 min y 3 h, más la parada en la mezquita Hassan II. Para llegar a tiempo hay que salir de Marrakech entre las 11:30 y las 12:30, y el programa pone antes dos visitas, un rato libre y el almuerzo. Pregunta el horario real y si recortan algo.</li>
 <li><b>Hora y punto de encuentro del domingo</b> en Casablanca.</li>
